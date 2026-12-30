@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KADI DRAMA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#080808;padding:20px;text-align:center;border-bottom:2px solid #c99b35}
+.logo{font-size:30px;font-weight:bold;color:#d9ad45}
+header p{color:#aaa}
+nav{display:flex;justify-content:center;gap:20px;padding:15px;background:#191919}
+nav a{color:#e2b94f;text-decoration:none;font-weight:bold}
+.hero{text-align:center;padding:45px 15px;background:linear-gradient(135deg,#24201a,#080808)}
+.hero h1{color:#e4b84c;font-size:30px}
+.hero p{color:#ddd}
+input{padding:13px;width:85%;max-width:400px;border-radius:8px;border:1px solid #c99b35}
+h2{color:#e4b84c;padding:0 15px}
+.catalogo{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:15px}
+.filme{background:#202020;border-radius:10px;overflow:hidden;padding-bottom:12px}
+.poster{height:160px;background:linear-gradient(135deg,#554323,#171717);display:flex;align-items:center;justify-content:center;color:#e4b84c;font-size:35px}
+.filme h3,.filme p{text-align:center;padding:0 8px}
+.filme p{color:#aaa;font-size:13px}
+button{background:#d2a43c;color:#111;border:0;padding:11px 18px;border-radius:5px;font-weight:bold;display:block;margin:auto}
+#player{padding:15px;display:none}
+video{width:100%}
+footer{text-align:center;padding:25px;color:#aaa;background:#080808}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KADI DRAMA</div>
+<p>O teu mundo de filmes e novelas</p>
+</header>
+<nav>
+<a href="#inicio">INÍCIO</a>
+<a href="#filmes">FILMES</a>
+<a href="#novelas">NOVELAS</a>
+</nav>
+<section class="hero" id="inicio">
+<h1>Bem-vindo ao KADI DRAMA</h1>
+<p>Descobre histórias, filmes e novelas num só lugar.</p>
+<input id="pesquisa" placeholder="Pesquisar filmes e novelas..." oninput="filtrar()">
+</section>
+<h2 id="filmes">Filmes e Novelas</h2>
+<div class="catalogo" id="catalogo">
+<div class="filme">
+<div class="poster">🎬</div>
+<h3>Filme de Ação</h3>
+<p>Uma história cheia de aventura.</p>
+<button onclick="assistir('Filme de Ação')">ASSISTIR</button>
+</div>
+<div class="filme">
+<div class="poster">❤️</div>
+<h3>Novela Romântica</h3>
+<p>Uma história de amor e emoção.</p>
+<button onclick="assistir('Novela Romântica')">ASSISTIR</button>
+</div>
+<div class="filme">
+<div class="poster">🌍</div>
+<h3>Aventura</h3>
+<p>Uma viagem inesquecível.</p>
+<button onclick="assistir('Aventura')">ASSISTIR</button>
+</div>
+<div class="filme">
+<div class="poster">⭐</div>
+<h3>Drama</h3>
+<p>Histórias que emocionam.</p>
+<button onclick="assistir('Drama')">ASSISTIR</button>
+</div>
+</div>
+<section id="player">
+<h2 id="titulo"></h2>
+<p>O vídeo autorizado poderá ser reproduzido aqui.</p>
+<video controls></video>
+<button onclick="fechar()">FECHAR</button>
+</section>
+<footer id="novelas">
+<p>© 2026 KADI DRAMA</p>
+<p>Proprietário e administrador: Kadi Kadima</p>
+</footer>
+<script>
+function assistir(nome){
+document.getElementById('player').style.display='block';
+document.getElementById('titulo').textContent=nome;
+document.getElementById('player').scrollIntoView();
+}
+function fechar(){
+document.getElementById('player').style.display='none';
+}
+function filtrar(){
+let q=document.getElementById('pesquisa').value.toLowerCase();
+document.querySelectorAll('.filme').forEach(f=>{
+f.style.display=f.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
