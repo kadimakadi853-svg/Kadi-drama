@@ -1,101 +1,186 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KADI DRAMA</title>
+<meta name="theme-color" content="#090909">
+<title>KADI DRAMA | Cinema em casa</title>
 <style>
+:root{--bg:#090909;--panel:#171717;--panel2:#202020;--gold:#d9ad45;--muted:#aaa;--line:#303030}
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{background:#080808;padding:20px;text-align:center;border-bottom:2px solid #c99b35}
-.logo{font-size:30px;font-weight:bold;color:#d9ad45}
-header p{color:#aaa}
-nav{display:flex;justify-content:center;gap:20px;padding:15px;background:#191919}
-nav a{color:#e2b94f;text-decoration:none;font-weight:bold}
-.hero{text-align:center;padding:45px 15px;background:linear-gradient(135deg,#24201a,#080808)}
-.hero h1{color:#e4b84c;font-size:30px}
-.hero p{color:#ddd}
-input{padding:13px;width:85%;max-width:400px;border-radius:8px;border:1px solid #c99b35}
-h2{color:#e4b84c;padding:0 15px}
-.catalogo{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:15px}
-.filme{background:#202020;border-radius:10px;overflow:hidden;padding-bottom:12px}
-.poster{height:160px;background:linear-gradient(135deg,#554323,#171717);display:flex;align-items:center;justify-content:center;color:#e4b84c;font-size:35px}
-.filme h3,.filme p{text-align:center;padding:0 8px}
-.filme p{color:#aaa;font-size:13px}
-button{background:#d2a43c;color:#111;border:0;padding:11px 18px;border-radius:5px;font-weight:bold;display:block;margin:auto}
-#player{padding:15px;display:none}
-video{width:100%}
-footer{text-align:center;padding:25px;color:#aaa;background:#080808}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(9,9,9,.96);border-bottom:1px solid var(--line);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px;color:var(--gold)}
+.logo span{color:#fff}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+button{border:0;border-radius:7px;background:var(--gold);color:#111;padding:11px 15px;font-weight:700;cursor:pointer}
+button.secondary{background:#303030;color:#fff;border:1px solid #444}
+button.danger{background:#8e2929;color:#fff}
+.hero{min-height:290px;padding:55px 6%;display:flex;align-items:center;background:linear-gradient(90deg,#090909 0%,rgba(9,9,9,.88) 45%,rgba(9,9,9,.25)),linear-gradient(135deg,#38250e,#161616 55%,#5b1616)}
+.hero-content{max-width:600px}
+.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(32px,6vw,54px);margin:12px 0}
+.hero p{color:#ddd;line-height:1.6}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+main{padding:24px 5% 50px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 24px}
+input,select,textarea{background:#111;color:#fff;border:1px solid #444;border-radius:7px;padding:12px;font:inherit}
+#search{flex:1;min-width:190px}
+h2{font-size:21px;margin:25px 0 14px}
+.section-note{color:var(--muted);font-size:13px;margin-top:-7px}
+.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid #292929;border-radius:10px;overflow:hidden}
+.poster{height:185px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(145deg,#39302a,#171717 60%,#4b1b1b)}
+.card-body{padding:11px}
+.card h3{font-size:15px;margin:2px 0 6px}
+.card p{font-size:12px;color:var(--muted);margin:0 0 10px}
+.card button{width:100%;padding:9px}
+.tag{display:inline-block;color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.empty{color:var(--muted);padding:22px;background:var(--panel);border-radius:8px}
+footer{text-align:center;color:#888;padding:24px;border-top:1px solid var(--line);font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:10;overflow:auto;padding:20px}
+.modal.open{display:flex;align-items:center;justify-content:center}
+.modal-box{background:#171717;border:1px solid #444;border-radius:12px;width:min(620px,100%);padding:20px;max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;gap:15px;align-items:center}
+.modal-head h2{margin:0 0 15px}
+.close{background:#333;color:#fff}
+.video-wrap{margin-top:15px;background:#000;aspect-ratio:16/9}
+video{width:100%;height:100%}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-grid .wide{grid-column:1/-1}
+.admin-grid label{display:flex;flex-direction:column;gap:6px;color:#bbb;font-size:12px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.item-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+@media(max-width:560px){header{padding:12px 4%;align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{min-height:270px;padding:40px 5%}main{padding:18px 4%}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.poster{height:155px}.admin-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">KADI DRAMA</div>
-<p>O teu mundo de filmes e novelas</p>
+  <div class="logo">KADI <span>DRAMA</span></div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#catalogo" data-filter-link="Novela">Novelas</a>
+    <a href="#catalogo" data-filter-link="Série">Séries</a>
+    <a href="#admin" id="adminLink">Administração</a>
+  </nav>
 </header>
-<nav>
-<a href="#inicio">INÍCIO</a>
-<a href="#filmes">FILMES</a>
-<a href="#novelas">NOVELAS</a>
-</nav>
+
 <section class="hero" id="inicio">
-<h1>Bem-vindo ao KADI DRAMA</h1>
-<p>Descobre histórias, filmes e novelas num só lugar.</p>
-<input id="pesquisa" placeholder="Pesquisar filmes e novelas..." oninput="filtrar()">
+  <div class="hero-content">
+    <div class="eyebrow">O TEU CINEMA, NO TEU ECRÃ</div>
+    <h1>Histórias que te prendem.</h1>
+    <p>Descobre filmes, novelas e séries de ação, romance e aventura num só lugar.</p>
+    <div class="actions">
+      <button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Explorar catálogo</button>
+      <button class="secondary" onclick="openAdmin()">Adicionar conteúdo</button>
+    </div>
+  </div>
 </section>
-<h2 id="filmes">Filmes e Novelas</h2>
-<div class="catalogo" id="catalogo">
-<div class="filme">
-<div class="poster">🎬</div>
-<h3>Filme de Ação</h3>
-<p>Uma história cheia de aventura.</p>
-<button onclick="assistir('Filme de Ação')">ASSISTIR</button>
+
+<main>
+  <section id="catalogo">
+    <h2>Explorar KADI DRAMA</h2>
+    <p class="section-note">Escolhe uma história e abre a ficha para ver os detalhes.</p>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Pesquisar título..." oninput="renderCatalog()">
+      <select id="category" onchange="renderCatalog()">
+        <option value="Todos">Todas as categorias</option>
+        <option>Filme</option><option>Novela</option><option>Série</option><option>Anime</option>
+      </select>
+      <select id="genre" onchange="renderCatalog()">
+        <option value="Todos">Todos os géneros</option>
+        <option>Ação</option><option>Romance</option><option>Aventura</option><option>Drama</option><option>Comédia</option>
+      </select>
+    </div>
+    <div class="catalog" id="catalog"></div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> KADI DRAMA · Catálogo de entretenimento</footer>
+
+<div class="modal" id="detailModal" onclick="outsideClose(event,'detailModal')">
+  <div class="modal-box">
+    <div class="modal-head"><h2 id="detailTitle">Detalhes</h2><button class="close" onclick="closeModal('detailModal')">Fechar</button></div>
+    <div id="detailContent"></div>
+  </div>
 </div>
-<div class="filme">
-<div class="poster">❤️</div>
-<h3>Novela Romântica</h3>
-<p>Uma história de amor e emoção.</p>
-<button onclick="assistir('Novela Romântica')">ASSISTIR</button>
+
+<div class="modal" id="adminModal" onclick="outsideClose(event,'adminModal')">
+  <div class="modal-box">
+    <div class="modal-head"><h2>Administração</h2><button class="close" onclick="closeModal('adminModal')">Fechar</button></div>
+    <p class="section-note">Adiciona títulos e links de vídeos que tens autorização para disponibilizar.</p>
+    <form id="adminForm">
+      <div class="admin-grid">
+        <label>Título<input id="fTitle" required maxlength="70" placeholder="Nome do filme ou série"></label>
+        <label>Categoria<select id="fCategory"><option>Filme</option><option>Novela</option><option>Série</option><option>Anime</option></select></label>
+        <label>Género<select id="fGenre"><option>Ação</option><option>Romance</option><option>Aventura</option><option>Drama</option><option>Comédia</option></select></label>
+        <label>Ícone do cartaz<input id="fEmoji" maxlength="5" placeholder="🎬"></label>
+        <label class="wide">Descrição<textarea id="fDescription" rows="3" placeholder="Escreve uma breve descrição"></textarea></label>
+        <label class="wide">Link de trailer/vídeo autorizado (opcional)<input id="fVideo" type="url" placeholder="https://..."></label>
+        <label>Temporada (opcional)<input id="fSeason" type="number" min="1" placeholder="1"></label>
+        <label>Episódio (opcional)<input id="fEpisode" type="number" min="1" placeholder="1"></label>
+      </div>
+      <div class="admin-actions"><button type="submit">Guardar no catálogo</button><button type="button" class="secondary" onclick="clearForm()">Limpar</button></div>
+    </form>
+    <h2>Conteúdo guardado</h2>
+    <div id="adminList"></div>
+    <p class="section-note">Nota: os dados ficam guardados neste navegador. Para partilhar o catálogo entre dispositivos, será necessário ligar uma base de dados.</p>
+  </div>
 </div>
-<div class="filme">
-<div class="poster">🌍</div>
-<h3>Aventura</h3>
-<p>Uma viagem inesquecível.</p>
-<button onclick="assistir('Aventura')">ASSISTIR</button>
-</div>
-<div class="filme">
-<div class="poster">⭐</div>
-<h3>Drama</h3>
-<p>Histórias que emocionam.</p>
-<button onclick="assistir('Drama')">ASSISTIR</button>
-</div>
-</div>
-<section id="player">
-<h2 id="titulo"></h2>
-<p>O vídeo autorizado poderá ser reproduzido aqui.</p>
-<video controls></video>
-<button onclick="fechar()">FECHAR</button>
-</section>
-<footer id="novelas">
-<p>© 2026 KADI DRAMA</p>
-<p>Proprietário e administrador: Kadi Kadima</p>
-</footer>
+
 <script>
-function assistir(nome){
-document.getElementById('player').style.display='block';
-document.getElementById('titulo').textContent=nome;
-document.getElementById('player').scrollIntoView();
+const starterItems = [
+ {id:1,title:"Missão de Ação",category:"Filme",genre:"Ação",emoji:"💥",description:"Uma missão perigosa coloca a coragem e a lealdade à prova.",video:"",season:"",episode:""},
+ {id:2,title:"Corações Cruzados",category:"Novela",genre:"Romance",emoji:"❤️",description:"Uma história de amor, escolhas difíceis e novos começos.",video:"",season:"",episode:""},
+ {id:3,title:"A Grande Aventura",category:"Série",genre:"Aventura",emoji:"🌍",description:"Uma viagem inesperada transforma a vida de um grupo de amigos.",video:"",season:"1",episode:"1"},
+ {id:4,title:"Segredos da Família",category:"Novela",genre:"Drama",emoji:"🎭",description:"Segredos antigos mudam o destino de uma família.",video:"",season:"",episode:""},
+ {id:5,title:"Heróis do Amanhã",category:"Anime",genre:"Ação",emoji:"⚡",description:"Jovens heróis descobrem a força que existe dentro deles.",video:"",season:"1",episode:"1"},
+ {id:6,title:"Riso em Família",category:"Filme",genre:"Comédia",emoji:"😂",description:"Uma família atrapalhada vive aventuras cheias de humor.",video:"",season:"",episode:""}
+];
+let items = loadItems();
+function loadItems(){try{const saved=localStorage.getItem("kadiDramaItems");return saved?JSON.parse(saved):starterItems}catch(e){return starterItems}}
+function saveItems(){localStorage.setItem("kadiDramaItems",JSON.stringify(items))}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderCatalog(){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ const cat=document.getElementById("category").value, gen=document.getElementById("genre").value;
+ const shown=items.filter(x=>(x.title.toLowerCase().includes(q)||x.description.toLowerCase().includes(q))&&(cat==="Todos"||x.category===cat)&&(gen==="Todos"||x.genre===gen));
+ const root=document.getElementById("catalog");
+ if(!shown.length){root.innerHTML='<div class="empty">Não encontrámos títulos com esses filtros.</div>';return}
+ root.innerHTML=shown.map(x=>`<article class="card"><div class="poster">${escapeHTML(x.emoji||"🎬")}</div><div class="card-body"><span class="tag">${escapeHTML(x.category)} · ${escapeHTML(x.genre)}</span><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.description.slice(0,65))}${x.description.length>65?"…":""}</p><button onclick="showDetails(${x.id})">Ver detalhes</button></div></article>`).join("");
 }
-function fechar(){
-document.getElementById('player').style.display='none';
+function showDetails(id){
+ const x=items.find(a=>a.id===id);if(!x)return;
+ document.getElementById("detailTitle").textContent=x.title;
+ let episode=x.season&&x.episode?`<p><b>Temporada:</b> ${escapeHTML(x.season)} · <b>Episódio:</b> ${escapeHTML(x.episode)}</p>`:"";
+ let video=x.video?`<p><a href="${escapeHTML(x.video)}" target="_blank" rel="noopener" style="color:#d9ad45">Abrir trailer/vídeo autorizado ↗</a></p>`:'<p style="color:#aaa">Ainda não foi adicionado um vídeo a este título.</p>';
+ document.getElementById("detailContent").innerHTML=`<div class="poster" style="height:150px;border-radius:8px">${escapeHTML(x.emoji||"🎬")}</div><p><span class="tag">${escapeHTML(x.category)} · ${escapeHTML(x.genre)}</span></p><p>${escapeHTML(x.description)}</p>${episode}${video}`;
+ openModal("detailModal");
 }
-function filtrar(){
-let q=document.getElementById('pesquisa').value.toLowerCase();
-document.querySelectorAll('.filme').forEach(f=>{
-f.style.display=f.innerText.toLowerCase().includes(q)?'block':'none';
+function openAdmin(){renderAdmin();openModal("adminModal")}
+function renderAdmin(){
+ document.getElementById("adminList").innerHTML=items.map(x=>`<div class="item-row"><span>${escapeHTML(x.title)} <small style="color:#999">(${escapeHTML(x.category)})</small></span><button class="danger" style="padding:6px 9px" onclick="removeItem(${x.id})">Apagar</button></div>`).join("")||'<p class="section-note">Ainda não há conteúdo.</p>';
+}
+function removeItem(id){if(confirm("Queres apagar este título?")){items=items.filter(x=>x.id!==id);saveItems();renderAdmin();renderCatalog()}}
+document.getElementById("adminForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const title=document.getElementById("fTitle").value.trim();
+ const video=document.getElementById("fVideo").value.trim();
+ if(video&&!/^https:\/\//i.test(video)){alert("Usa um link seguro que comece por https://");return}
+ items.unshift({id:Date.now(),title,category:document.getElementById("fCategory").value,genre:document.getElementById("fGenre").value,emoji:document.getElementById("fEmoji").value.trim()||"🎬",description:document.getElementById("fDescription").value.trim()||"Descrição por adicionar.",video,season:document.getElementById("fSeason").value,episode:document.getElementById("fEpisode").value});
+ saveItems();e.target.reset();renderCatalog();renderAdmin();alert("Título guardado neste navegador.");
 });
-}
+function clearForm(){document.getElementById("adminForm").reset()}
+function openModal(id){document.getElementById(id).classList.add("open")}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
+function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
+document.querySelectorAll("[data-filter-link]").forEach(a=>a.addEventListener("click",()=>{document.getElementById("category").value=a.dataset.filterLink;renderCatalog()}));
+document.getElementById("adminLink").addEventListener("click",e=>{e.preventDefault();openAdmin()});
+document.getElementById("year").textContent=new Date().getFullYear();
+renderCatalog();
 </script>
 </body>
 </html>
